@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter, defaultdict
 
 
 def sustituye_palabras(texto: str, diccionario: dict[str, str]) -> str:
@@ -68,9 +68,74 @@ def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
     Devuelve:
         Diccionario que asocia a cada bigrama su frecuencia normalizada en el texto.
     """
-    # TODO: Implementar la función
-    pass
+    bigramas = []
+    texto = texto.lower()
+    for c1, c2 in zip(texto, texto[1:]):
+        if c1.isalpha() and c2.isalpha():
+            bigramas.append(c1 + c2)
+    # TODO: En el Tema 6, aprenderemos a hacer este Counter
+    # sin crear en memoria la lista bigramas
+    contador = Counter(bigramas)
 
+    total_bigramas = len(bigramas)
+    res = {}
+    for bigrama, conteo in contador.items():
+        res[bigrama] = conteo / total_bigramas
+    return res
+
+def construye_frecuencias_bigramas_SIN_COUNTER(texto: str) -> dict[str, float]:
+    """
+    Construye un diccionario con las frecuencias normalizadas de cada bigrama 
+    en el texto dado, ignorando mayúsculas y minúsculas.
+
+    Un bigrama es una secuencia de dos letras consecutivas en el texto.
+
+    Cada frecuencia estará contenida entre 0 y 1.
+    
+    Parámetros:
+        texto: Texto del que se van a contar los bigramas.
+    Devuelve:
+        Diccionario que asocia a cada bigrama su frecuencia normalizada en el texto.
+    """
+    contador = {}
+    texto = texto.lower()
+    for c1, c2 in zip(texto, texto[1:]):
+        if c1.isalpha() and c2.isalpha():
+            bigrama = c1 + c2
+            contador[bigrama] = contador.get(bigrama, 0) + 1
+    
+    total_bigramas = sum(contador.values())
+    res = {}
+    for bigrama, conteo in contador.items():
+        res[bigrama] = conteo / total_bigramas
+    return res
+
+def construye_frecuencias_bigramas_CON_defaultdict(texto: str) -> dict[str, float]:
+    """
+    Construye un diccionario con las frecuencias normalizadas de cada bigrama 
+    en el texto dado, ignorando mayúsculas y minúsculas.
+
+    Un bigrama es una secuencia de dos letras consecutivas en el texto.
+
+    Cada frecuencia estará contenida entre 0 y 1.
+    
+    Parámetros:
+        texto: Texto del que se van a contar los bigramas.
+    Devuelve:
+        Diccionario que asocia a cada bigrama su frecuencia normalizada en el texto.
+    """
+    contador = defaultdict(int)
+    texto = texto.lower()
+    for c1, c2 in zip(texto, texto[1:]):
+        if c1.isalpha() and c2.isalpha():
+            bigrama = c1 + c2
+            contador[bigrama] += 1
+    
+    total_bigramas = sum(contador.values())
+    res = {}
+    for bigrama, conteo in contador.items():
+        res[bigrama] = conteo / total_bigramas
+    return res
 
 def calcula_distancia_media_frecuencias(freq1: dict[str, float], freq2: dict[str, float]) -> float:
     """
@@ -84,8 +149,16 @@ def calcula_distancia_media_frecuencias(freq1: dict[str, float], freq2: dict[str
     Devuelve:
         Distancia media entre los dos vectores de frecuencias, o 0.0 si ambos diccionarios están vacíos.
     """
-    # TODO: Implementar la función
-    pass
+    if len(freq1) == 0 and len(freq2) == 0:
+        return 0.0
+    
+    todos_bigramas = set(freq1).union(set(freq2))
+    suma_diferencias = 0
+    
+    for bigrama in todos_bigramas:
+        suma_diferencias += abs(freq1.get(bigrama, 0) - freq2.get(bigrama, 0))
+    
+    return suma_diferencias / len(todos_bigramas)
 
 def identifica_idioma(textos_ejemplo: dict[str, str], texto_a_identificar: str) -> str:
     """
@@ -99,8 +172,23 @@ def identifica_idioma(textos_ejemplo: dict[str, str], texto_a_identificar: str) 
     Devuelve:
         El idioma identificado del texto.
     """
-    # TODO: Implementar la función
-    pass
+    # 1.- Obtener el diccionario de frecuencias para texto_a_identificar (dic_objetivo)
+    dic_objetivo = construye_frecuencias_bigramas(texto_a_identificar)
+
+    distancias_idiomas = []
+    # 2.- Recorrer el diccionario textos_ejemplo
+    for idioma, texto_idioma in textos_ejemplo.items():
+        # 3.- Obtener el diccionario de frecuencias para el idioma actual (dic_idioma)
+        dic_idioma = construye_frecuencias_bigramas(texto_idioma)
+        # 4.- Calcula la distancia entre dic_idioma y dic_objetivo
+        distancia = calcula_distancia_media_frecuencias(dic_objetivo, dic_idioma)
+        # 5.- Guardamos en una lista (distancia, identificador_idioma)
+        distancias_idiomas.append((distancia, idioma))
+
+    # 6.- Buscar el mínimo de la lista (menor distancia)
+    _, idioma = min(distancias_idiomas)
+    # 7.- Devolver el identificador de idioma
+    return idioma
 
 
 
