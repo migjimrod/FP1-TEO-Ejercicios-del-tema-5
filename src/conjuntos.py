@@ -9,8 +9,14 @@ def elimina_duplicados(lista: list) -> list:
     Devuelve:
     list: La lista sin elementos duplicados, manteniendo el orden original.
     """
-    # TODO: Implementar la función
-    pass
+    elementos_vistos = set()
+    resultado = []
+    for c in lista:
+        if c not in elementos_vistos:
+            elementos_vistos.add(c)
+            resultado.append(c)
+    return resultado
+
 
 def une_conjuntos(lista_de_conjuntos: list[set]) -> set:
     """
@@ -22,8 +28,12 @@ def une_conjuntos(lista_de_conjuntos: list[set]) -> set:
     Devuelve:
     set: El conjunto resultante de la unión de todos los conjuntos.
     """
-    # TODO: Implementar la función
-    pass
+    union_total = set() 
+    for c in lista_de_conjuntos: 
+        union_total.update(c)
+    return union_total
+
+
 
 def intersecta_conjuntos(lista_de_conjuntos: list[set]) -> set:
     """

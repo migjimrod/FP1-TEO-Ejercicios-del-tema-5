@@ -1,4 +1,4 @@
-from collections import Counter
+from collections import Counter,defaultdict
 
 
 def sustituye_palabras(texto: str, diccionario: dict[str, str]) -> str:
@@ -11,8 +11,14 @@ def sustituye_palabras(texto: str, diccionario: dict[str, str]) -> str:
     Devuelve:
         Texto resultante de las sustituciones.
     """
-    # TODO: Implementar la función
-    pass
+    lista_de_palabras_transformadas = []
+    for c in texto.split(): 
+        if c in diccionario.keys():
+            lista_de_palabras_transformadas.append(diccionario[c])
+        else:
+            lista_de_palabras_transformadas.append(c)
+    frase = " ".join(lista_de_palabras_transformadas)
+    return frase
 
 
 def indexa_por_iniciales(texto: str) -> dict[str, set[str]]:
@@ -28,8 +34,16 @@ def indexa_por_iniciales(texto: str) -> dict[str, set[str]]:
          que comienzan por dicha inicial.
     
     """
-    # TODO: Implementar la función
-    pass
+    nuevo_texto = []
+    text = ""
+    for c in texto.split():
+        nuevo_texto.append(c.lower())
+    text = " ".join(nuevo_texto)
+    diccionario = defaultdict(set)
+    for palabra in text.split():
+        diccionario[palabra[0]].add(palabra)
+    return diccionario
+                   
 
 def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
     """
