@@ -59,8 +59,16 @@ def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
     Devuelve:
         Diccionario que asocia a cada bigrama su frecuencia normalizada en el texto.
     """
-    # TODO: Implementar la función
-    pass
+    lista_de_bigramas = []
+    for c in texto[::2]:
+        lista_de_bigramas.append(c)
+    cuenta_de_bigrama = {}
+    for c in lista_de_bigramas:
+        cuenta_de_bigrama[c] += 1
+        if c.isdigit():
+            del cuenta_de_bigrama
+
+
 
 
 def calcula_distancia_media_frecuencias(freq1: dict[str, float], freq2: dict[str, float]) -> float:

@@ -45,5 +45,11 @@ def intersecta_conjuntos(lista_de_conjuntos: list[set]) -> set:
     Devuelve:
     set: El conjunto resultante de la intersección de todos los conjuntos.
     """
-    # TODO: Implementar la función
-    pass
+    if lista_de_conjuntos == []:
+        return set()
+    else:
+        conjuntos_interseccion = lista_de_conjuntos[0].copy()
+        for c in lista_de_conjuntos[1:]:
+            conjuntos_interseccion = conjuntos_interseccion.intersection(c)
+        return conjuntos_interseccion
+
