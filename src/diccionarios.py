@@ -59,14 +59,17 @@ def construye_frecuencias_bigramas(texto: str) -> dict[str, float]:
     Devuelve:
         Diccionario que asocia a cada bigrama su frecuencia normalizada en el texto.
     """
+    texto_en_min = texto.lower()
     lista_de_bigramas = []
-    for c in texto[::2]:
-        lista_de_bigramas.append(c)
-    cuenta_de_bigrama = {}
-    for c in lista_de_bigramas:
-        cuenta_de_bigrama[c] += 1
-        if c.isdigit():
-            del cuenta_de_bigrama
+    for c in range(len(texto_en_min)-1):
+        if texto_en_min[c].isalpha() and texto_en_min[c+1].isalpha():
+            bigrama = texto_en_min[c] + texto_en_min[c+1]
+            lista_de_bigramas.append(bigrama)  
+    contador = Counter(lista_de_bigramas)
+    total_de_bigramas = sum(contador.values())
+    for x,y in contador.items():
+        contador[x] = y/total_de_bigramas
+    return contador
 
 
 
