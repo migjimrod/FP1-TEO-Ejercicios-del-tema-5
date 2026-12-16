@@ -86,8 +86,19 @@ def calcula_distancia_media_frecuencias(freq1: dict[str, float], freq2: dict[str
     Devuelve:
         Distancia media entre los dos vectores de frecuencias, o 0.0 si ambos diccionarios están vacíos.
     """
-    # TODO: Implementar la función
-    pass
+    resultado = 0
+    if freq1 == {} and freq2 == {}:
+        return resultado 
+    total = set() 
+    for q in freq1:
+            total.add(q)
+    for t in freq2:
+            total.add(t) 
+    for c in total:
+        resultado += abs(freq1.get(c,0) - freq2.get(c,0))
+    resultado = resultado / len(total)
+    return resultado
+
 
 def identifica_idioma(textos_ejemplo: dict[str, str], texto_a_identificar: str) -> str:
     """
@@ -101,8 +112,19 @@ def identifica_idioma(textos_ejemplo: dict[str, str], texto_a_identificar: str) 
     Devuelve:
         El idioma identificado del texto.
     """
-    # TODO: Implementar la función
-    pass
+    biagramas_a_ident = construye_frecuencias_bigramas(texto_a_identificar)
+    bigramas = {}
+    for c in textos_ejemplo:
+        cons = construye_frecuencias_bigramas(textos_ejemplo[c])
+        bigramas[c] = cons
+    lista = [] 
+    for t in bigramas:
+        distancias = calcula_distancia_media_frecuencias(bigramas[t],biagramas_a_ident)
+        lista.append((distancias,t))
+    resultado = min(lista)
+    return resultado[1]
+
+
 
 
 

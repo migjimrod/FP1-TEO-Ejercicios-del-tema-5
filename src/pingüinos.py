@@ -1,4 +1,4 @@
-from collections import namedtuple
+from collections import namedtuple,defaultdict
 import csv
 
 Penguin = namedtuple("Penguin", [
@@ -51,8 +51,11 @@ def cuenta_pingüinos_por_especie(pingüinos: list[Penguin]) -> dict[str, int]:
     Devuelve:
     dict[str, int]: Diccionario que asocia cada especie de pingüino con su conteo.
     """
-    # TODO: Implementar la función
-    pass
+    especies = defaultdict(int)
+    for c in pingüinos:
+        especies[c.species]+=1
+    return especies
+
 
 def calcula_media_masa_corporal_por_especie(pingüinos: list[Penguin]) -> dict[str, float]:
     """
@@ -64,8 +67,24 @@ def calcula_media_masa_corporal_por_especie(pingüinos: list[Penguin]) -> dict[s
     Devuelve:
     dict[str, float]: Diccionario que asocia cada especie de pingüino con su masa corporal media.
     """
-    # TODO: Implementar la función
-    pass
+    especies = cuenta_pingüinos_por_especie(pingüinos)
+    mass = defaultdict(float)
+    suma_de_masas = defaultdict(int)
+    pinguinos_None = defaultdict(int)
+    pinguinos_sin_none = defaultdict(int)
+    for c in pingüinos:
+        if c.body_mass_g != None:
+            suma_de_masas[c.species] += c.body_mass_g
+        else:
+            pinguinos_None[c.species] += 1
+    for c in especies:
+        pinguinos_sin_none[c] = (especies[c]-pinguinos_None[c])
+    for x in suma_de_masas:
+        resultado = suma_de_masas[x]/ pinguinos_sin_none[x]
+        mass[x] = resultado 
+    return mass
+
+
 
 def calcula_minimo_maximo_pico_por_especie(pingüinos: list[Penguin]) -> dict[str, tuple[float, float]]:
     """
@@ -78,8 +97,14 @@ def calcula_minimo_maximo_pico_por_especie(pingüinos: list[Penguin]) -> dict[st
     dict[str, tuple[float, float]]: Diccionario que asocia cada especie de pingüino con una tupla
                                     que contiene la longitud mínima y máxima del pico.
     """
-    # TODO: Implementar la función
-    pass
+    picos_especies = defaultdict(list)
+    picos_final = {}
+    for c in pingüinos:
+        if c.bill_length_mm != None:
+            picos_especies[c.species].append(c.bill_length_mm)
+    for x in picos_especies:
+        picos_final[x] = (min(picos_especies[x]),max(picos_especies[x]))
+    return picos_final
 
 
 def cuenta_pingüinos_por_especie_filtro(pingüinos: list[Penguin], filtra_isla: str | None = None) -> dict[str, int]:
